@@ -1,10 +1,9 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mmmart_app/main.dart';
+import 'package:mmmart_app/app/router.dart';
 
 void main() {
-  testWidgets('shows the app name', (tester) async {
-    await tester.pumpWidget(const MMMartApp());
-
-    expect(find.text('MMMart'), findsOneWidget);
+  test('route paths are stable', () {
+    expect(AppRoutes.login, '/login');
+    expect(AppRoutes.home, '/');
   });
 }

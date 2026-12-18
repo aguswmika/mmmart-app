@@ -51,13 +51,15 @@ lib/
 View → Controller → Repository → Entity; dependencies point inward only. Stack: `signals`, `get_it`, `dio`,
 `go_router`, `flutter_secure_storage`, `mobile_scanner`.
 
-The app is still a skeleton: the packages and folders above are not added yet.
+`add-app-foundation` built this structure (sign-in, stock home/list/detail, scan). Reference feature to copy: the `stock`
+module (`lib/modules/stock/`). Controllers get `Result`-returning repositories; each repository has a fake for tests.
+The app needs the API address at build time: `flutter run --dart-define=API_URL=http://<host>:<port>` (release builds accept HTTPS only).
 
 ## Commands
 
 `flutter pub get`, `flutter analyze`, `flutter test`, `dart format .`, `flutter run`.
 `make hot-reload` in a second terminal reloads the running app when a file in `lib/` changes (needs `entr`).
-`flutter analyze` currently reports that `package:flutter/material.dart` is deprecated (info only).
+The code imports `package:material_ui/material_ui.dart`; `flutter analyze` is clean.
 
 ## Rules
 
@@ -68,8 +70,8 @@ The app is still a skeleton: the packages and folders above are not added yet.
 
 ## Design
 
-Reference: `design/mmmart-app.figcraft` (previews in `design/preview/`). `lib/app/theme.dart` still has
-placeholder colours.
+Reference: `design/mmmart-app.figcraft` (previews in `design/preview/`). Tokens are in `lib/app/theme.dart`. Inter is
+not bundled yet (platform font is used).
 
 - Calm and readable: large numbers, sizes as a list (one row per size), a picture for each product,
   red only for the logo and alerts.

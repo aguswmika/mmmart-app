@@ -3,14 +3,18 @@
 Aplikasi Flutter untuk supervisor tenant di acara MMMart: scan label QR barang, lihat sisa stok per
 varian dan ukuran, lalu ajukan selisih hasil cek fisik. Backend dan konsol panitia ada di `../mmmart`.
 
-Status: kerangka kosong. Belum ada login, scan, maupun pemanggilan API.
+Status: login, daftar isi ulang, daftar produk, detail stok per ukuran, dan scan QR / ketik SKU sudah ada.
+Cek fisik, riwayat, dan data penjualan belum.
 
 ## Menjalankan
 
 ```sh
 flutter pub get
-flutter run
+flutter run --dart-define=API_URL=http://192.168.1.10:8080
 ```
+
+`API_URL` adalah alamat server `../mmmart` (tanpa `/api/v1`). Build release hanya menerima HTTPS;
+HTTP biasa hanya diizinkan di build debug untuk server lokal.
 
 Hot reload otomatis: jalankan `make hot-reload` di terminal kedua (butuh `entr`).
 
